@@ -1,50 +1,59 @@
-# 🖥️ ProxLab — Personal Homelab
-
-> Designing and deploying a scalable Proxmox-based homelab.
-
+# ProxLab — Personal Homelab
+ 
+A Proxmox VE homelab built to simulate a real-world IT infrastructure environment with virtualization, containerization, and centralized storage.
+ 
+## Overview
+ 
+ProxLab runs on a single HP EliteDesk 805 G6 Mini and consolidates hypervisor, NAS, and container services into one host. The goal is hands-on experience with the same stack used in production environments: virtualization, ZFS storage, networking, and self-hosted services.
+ 
 ## Hardware
-- HP EliteDesk 805 G6 Mini
-- Ryzen 5 4650GE
-- 32GB RAM
-- 1TB NVMe (Proxmox OS)
-- 2TB NVMe (Fast Storage)
-- 2TB SATA SSD (Bulk/Backup)
-
+ 
+| Component | Spec |
+| --- | --- |
+| Host | HP EliteDesk 805 G6 Mini |
+| CPU | AMD Ryzen 5 4650GE |
+| Memory | 32 GB DDR4 |
+| Boot | 1 TB NVMe (Proxmox OS) |
+| Fast Storage | 2 TB NVMe |
+| Bulk/Backup | 2 TB SATA SSD |
+ 
 ## Architecture
-- **Proxmox VE** — Hypervisor managing all VMs
-- **TrueNAS Scale VM** — NAS, file storage, SMB shares
-- **Docker VM** — Containerized apps (Komga, Nextcloud, supporting services)
-
+ 
+- **Proxmox VE** — Type-1 hypervisor managing all VMs and storage
+- **TrueNAS Scale VM** — File storage, SMB shares, ZFS snapshots
+- **Docker VM** — Containerized application host
 ## Storage Design
-- 2TB NVMe → Primary storage (Fast pool) — manga, Nextcloud data
-- 2TB SATA → Backup pool — ZFS snapshots and weekly replication
-
+ 
+- 2 TB NVMe → primary ZFS pool (fast tier) for media and active data
+- 2 TB SATA → backup pool with ZFS snapshots and replication from the primary pool
 ## Services
-| Service | VM | Purpose |
-|---|---|---|
-| TrueNAS Scale | TrueNAS VM | File storage + SMB shares |
-| Komga | Docker VM | Manga/comic server |
-| Nextcloud | Docker VM | Self-hosted file sync, photo backup, Google Drive replacement |
-| Nginx Proxy Manager | Docker VM | Reverse proxy |
-| Uptime Kuma | Docker VM | Service monitoring |
-| Heimdall | Docker VM | Homelab dashboard |
-| Portainer | Docker VM | Docker management UI |
-| Watchtower | Docker VM | Automatic container updates |
-
-## Remote Access
-- Tailscale on Proxmox, TrueNAS VM, and Docker VM
-- Cloudflare Tunnel for public-facing services (Komga at komga.apple.com)
-- Domain: `apple.com` (managed via Cloudflare)
-
-## Future Plans
-- Cloudflare Tunnel for Nextcloud (cloud.apple.com)
-- Grafana + Prometheus monitoring
-- LearnLab build (separate hardware) — AD → Azure/Entra ID → Kubernetes
-
-## What I Learned
-- Hypervisor setup and VM management
-- ZFS storage pools, datasets, and replication
-- NAS configuration and SMB sharing
-- Docker containerization and stack management via Portainer
-- Self-hosted alternatives to commercial cloud services
-- SMB mount permissions and uid/gid mapping into containers
+ 
+| Service | Host | Purpose |
+| --- | --- | --- |
+| TrueNAS Scale | TrueNAS VM | File storage, SMB shares, ZFS management |
+| Komga | Docker VM | Self-hosted manga/comic server |
+ 
+## Skills Demonstrated
+ 
+- Hypervisor installation and VM lifecycle management (Proxmox VE)
+- ZFS pool design, datasets, snapshots, and replication
+- NAS configuration and SMB share management (TrueNAS Scale)
+- Docker containerization and service deployment
+- Network segmentation and homelab cabling
+## Repository Layout
+ 
+```
+proxlab/
+├── proxmox/      # Host configuration notes
+├── truenas/      # NAS setup and share config
+├── docker/       # Compose files and container configs
+└── networking/   # Network diagrams and config
+```
+ 
+## Roadmap
+ 
+- [ ] Tailscale for secure remote access
+- [ ] Nginx reverse proxy for internal services
+- [ ] Grafana + Prometheus monitoring stack
+- [ ] Automated off-host ZFS backup target
+ 

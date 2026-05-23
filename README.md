@@ -4,7 +4,7 @@ A Proxmox VE homelab built to simulate a real-world IT infrastructure environmen
  
 ## Overview
  
-ProxLab runs on a single HP EliteDesk 805 G6 Mini and consolidates hypervisor, NAS, and container services into one host. The goal is hands-on experience with the same stack used in production environments: virtualization, ZFS storage, networking, and self-hosted services.
+ProxLab runs on a single HP EliteDesk 805 G6 Mini and consolidates hypervisor, NAS, and container services into one host. The goal is hands-on experience with the same stack used in production environments: virtualization, ZFS storage, reverse proxy, monitoring, and self-hosted services.
  
 ## Hardware
  
@@ -31,14 +31,24 @@ ProxLab runs on a single HP EliteDesk 805 G6 Mini and consolidates hypervisor, N
 | Service | Host | Purpose |
 | --- | --- | --- |
 | TrueNAS Scale | TrueNAS VM | File storage, SMB shares, ZFS management |
+| Nextcloud | Docker VM | Self-hosted file sync and photo backup (Google Drive replacement) |
+| Nginx Proxy Manager | Docker VM | Reverse proxy and SSL termination for internal services |
+| Uptime Kuma | Docker VM | Service uptime monitoring and alerting |
+| Heimdall | Docker VM | Centralized homelab dashboard |
+| Portainer | Docker VM | Web UI for Docker container management |
+| Watchtower | Docker VM | Automated container image updates |
 | Komga | Docker VM | Self-hosted manga/comic server |
+| Tailscale | Docker VM | Secure remote access via WireGuard-based mesh VPN |
  
 ## Skills Demonstrated
  
 - Hypervisor installation and VM lifecycle management (Proxmox VE)
 - ZFS pool design, datasets, snapshots, and replication
 - NAS configuration and SMB share management (TrueNAS Scale)
-- Docker containerization and service deployment
+- Docker containerization and multi-service deployment
+- Reverse proxy and SSL configuration (Nginx Proxy Manager)
+- Service monitoring and uptime alerting (Uptime Kuma)
+- Secure remote access via mesh VPN (Tailscale / WireGuard)
 - Network segmentation and homelab cabling
 ## Repository Layout
  
@@ -52,8 +62,6 @@ proxlab/
  
 ## Roadmap
  
-- [ ] Tailscale for secure remote access
-- [ ] Nginx reverse proxy for internal services
-- [ ] Grafana + Prometheus monitoring stack
+- [ ] Grafana + Prometheus metrics stack
 - [ ] Automated off-host ZFS backup target
- 
+- [ ] Pi-hole for network-wide DNS filtering

@@ -40,4 +40,4 @@ This repo started as ProxLab, a homelab running TrueNAS, Docker, and self-hosted
 
 ## AI use
 
-I used AI (Claude) to help plan the lab and to write and organize the documentation in this repo. I do the hands-on building myself.
+I used AI (Claude) to restructure this repo, write the starting docs, and archive the old ProxLab docs. I build the lab and write the updates from here on myself.

@@ -5,8 +5,6 @@
 *.pem
 *.pfx
 *.kdbx
-*secret*
-*password*
 
 # Large files
 *.iso

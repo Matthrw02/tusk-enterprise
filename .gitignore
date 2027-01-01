@@ -1,0 +1,19 @@
+# Secrets
+.env
+*.env
+*.key
+*.pem
+*.pfx
+*.kdbx
+*secret*
+*password*
+
+# Large files
+*.iso
+*.qcow2
+*.vmdk
+
+# App and OS files
+.obsidian/
+.DS_Store
+Thumbs.db

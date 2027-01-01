@@ -37,3 +37,7 @@ graph TD
 ## Previous version
 
 This repo started as ProxLab, a homelab running TrueNAS, Docker, and self-hosted services. Those docs are in [archive/proxlab](archive/proxlab/).
+
+## AI use
+
+I used AI (Claude) to help plan the lab and to write and organize the documentation in this repo. I do the hands-on building myself.
